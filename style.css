@@ -840,6 +840,11 @@ main > section {
     text-align: left;
 }
 
+.prof-lista .sep {
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
 .prof-lista strong {
     font-size: 1.25rem;
     line-height: 1.35;
@@ -968,6 +973,13 @@ main > section {
 
 .agenda tbody td {
     text-align: center;
+    font-size: calc(0.9rem + 2px);
+    font-weight: 700;
+}
+
+/* Título acima da agenda: de quem são os horários */
+.subtitulo.agenda-titulo {
+    margin: 2rem 0 1rem;
 }
 
 /* No celular, cada dia vira um cartão com manhã e tarde lado a lado */
@@ -989,12 +1001,14 @@ main > section {
         display: block;
     }
 
+    /* Cartão do dia: Manhã à esquerda, Tarde à direita */
     .agenda tr {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
-        gap: 0.7rem 0.9rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 0.5rem;
         margin-bottom: 1rem;
-        padding: 1rem 1.1rem;
+        padding: 0.9rem 10px 1rem;
         border-radius: 18px;
         background-color: var(--fundo-alt);
     }
@@ -1002,42 +1016,84 @@ main > section {
     .agenda th,
     .agenda td {
         display: block;
+        min-width: 0;
         padding: 0;
         border: 0;
-        font-size: 1rem;
-        font-weight: 700;
+        text-align: left;
         line-height: 1.3;
+        overflow-wrap: break-word;
     }
 
-    .agenda .agenda-separador,
+    /* Ordem na tabela: dia, [manhã] médico, enfermeira, [tarde] médico, enfermeira */
+    .agenda tbody th                  { grid-column: 1 / -1; grid-row: 1; font-size: 1.3rem; }
+    .agenda tbody > tr > :nth-child(2) { grid-column: 1; grid-row: 2; }
+    .agenda tbody > tr > :nth-child(3) { grid-column: 1; grid-row: 3; }
+    .agenda tbody > tr > :nth-child(4) { grid-column: 1; grid-row: 4; }
+    .agenda tbody > tr > :nth-child(5) { grid-column: 2; grid-row: 2; }
+    .agenda tbody > tr > :nth-child(6) { grid-column: 2; grid-row: 3; }
+    .agenda tbody > tr > :nth-child(7) { grid-column: 2; grid-row: 4; }
+
+    /* Os separadores viram os títulos "Manhã" e "Tarde" de cada coluna */
+    .agenda .agenda-separador {
+        width: auto;
+    }
+
+    .agenda .agenda-separador::before {
+        display: block;
+        padding: 0.3em 0.7em;
+        border-radius: 10px;
+        color: var(--texto);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .agenda tbody td.agenda-separador:nth-child(2)::before {
+        content: "Manhã";
+        background-color: #ffe08a;
+    }
+
+    .agenda tbody td.agenda-separador:nth-child(5)::before {
+        content: "Tarde";
+        background-color: #f4a261;
+    }
+
     .agenda-separador-col {
         display: none;
     }
 
-    .agenda tbody th {
-        grid-column: 1 / -1;
-        font-size: 1.2rem;
+    /* Linha vertical fina entre Manhã e Tarde */
+    .agenda tbody tr::after {
+        content: "";
+        grid-column: 1;
+        grid-row: 2 / 5;
+        justify-self: end;
+        width: 1px;
+        margin-right: -6.5px; /* metade do espaço entre as colunas */
+        background-color: rgba(16, 32, 46, 0.18);
     }
 
-    .agenda td::before {
-        content: attr(data-rotulo);
-        display: inline-block;
-        margin: 0 0 0.25rem;
-        padding: 0.16em 0.7em;
-        border-radius: 30px;
+    /* Cada profissional: papel em cima, atividade embaixo */
+    .agenda tbody td[data-papel] {
+        padding: 0.1rem 0;
+        font-size: calc(0.95rem + 2px);
+        letter-spacing: -0.01em;
+        /* quebra só entre palavras: nada de "Planeja-mento" */
+        hyphens: manual;
+        overflow-wrap: break-word; /* só age se uma palavra sozinha não couber (letra no máximo) */
+        font-weight: 800;
+        color: var(--texto);
+        text-align: left;
+    }
+
+    .agenda tbody td[data-papel]::before {
+        content: attr(data-papel);
+        display: block;
         color: var(--texto-suave);
-        font-size: 0.75rem;
+        font-size: calc(0.8rem + 2px);
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-    }
-
-    .agenda td[data-rotulo*="manhã"]::before {
-        background-color: #ffe08a;
-    }
-
-    .agenda td[data-rotulo*="tarde"]::before {
-        background-color: #f4a261;
     }
 }
 
@@ -1085,10 +1141,60 @@ main > section {
 
 .cartoes-equipe > .cartao {
     width: 100%;
+    min-width: 0;
 }
 
 .cartoes-pequenos .cartao-vacinas {
     grid-column: 1 / -1;
+}
+
+/* Vacinas, grupos e campanhas: conteúdo recolhível com botão bem visível */
+.recolhivel summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 56px;
+    padding: 0.5em 1.2em;
+    border-radius: 999px;
+    background-color: var(--cor);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    list-style: none;
+    cursor: pointer;
+}
+
+.recolhivel summary::-webkit-details-marker {
+    display: none;
+}
+
+.recolhivel summary:hover {
+    background-color: #0f5fa3;
+}
+
+.recolhivel .seta {
+    flex-shrink: 0;
+    font-size: 0.85em;
+    transition: transform 0.2s;
+}
+
+.recolhivel[open] .seta {
+    transform: rotate(180deg);
+}
+
+.recolhivel .esconder,
+.recolhivel[open] .mostrar {
+    display: none;
+}
+
+.recolhivel[open] .esconder {
+    display: inline;
+}
+
+.recolhivel[open] > :not(summary) {
+    margin-top: 1rem;
 }
 
 .vacinas-lista {
@@ -1098,6 +1204,8 @@ main > section {
 }
 
 .vacinas-lista li {
+    max-width: 100%;
+    overflow-wrap: break-word;
     padding: 0.35rem 0.7rem;
     border: 1px solid rgba(22, 119, 201, 0.18);
     border-radius: 999px;
@@ -1336,8 +1444,11 @@ button.pilula {
     .profissionais li.prof-lista strong {
         grid-column: 1 / -1;
         grid-row: 2;
-        font-size: 1rem;
-        text-align: center;
+        margin-top: 0.4rem;
+        font-size: 1.05rem;
+        font-weight: 900; /* mesmo negrito dos nomes da médica e da enfermeira */
+        line-height: 1.45;
+        text-align: left;
     }
 
     .titulo {
@@ -1461,5 +1572,13 @@ button.pilula {
     .subtitulo {
         margin-top: 2rem;
         font-size: 1.2rem;
+    }
+}
+
+/* Celulares bem estreitos (360px): margem lateral um pouco menor
+   para "Administrativo" caber inteiro na coluna da agenda */
+@media (max-width: 380px) {
+    .pagina {
+        padding: 0 16px;
     }
 }
