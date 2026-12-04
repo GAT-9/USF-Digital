@@ -88,8 +88,10 @@
                     </h2>
                     <p class="grande revelar">📍 R. Teodoro Dias Barreto, 787 — Andaiá, Santo Antônio de Jesus – BA, 44434-532</p>
                     <div class="horario revelar" id="horario">
-                        <p class="horario-dias">Segunda a sexta</p>
-                        <p class="numero-gigante cor">07h às 12h<br>13h às 17h</p>
+                        <p class="horario-dias">Segunda à sexta</p>
+                        <p class="numero-gigante cor">07h às 17h</p>
+                        <p class="texto"><span aria-hidden="true">📌 </span><strong>Farmácia e recepção ficam abertas no horário de almoço </strong></p>
+                        <p class="texto"><span aria-hidden="true">📌 </span><strong>Vacinação, Triagem e Atendimentos a partir das 14h</strong></p>
                         <p class="texto warning"><span aria-hidden="true">⚠️</span> <strong>Sábado, domingo e feriado: fechado.</strong></p>
                     </div>
                 </div>
@@ -110,7 +112,7 @@
                 </h2>
                 <ul class="icones">
                     <li class="revelar"><span aria-hidden="true">🪪</span>Documento com foto</li>
-                    <li class="revelar"><span aria-hidden="true">💳</span>Cartão do SUS</li>
+                    <li class="revelar"><span aria-hidden="true">💳</span>Cartão do SUS e Cartão da Família</li>
                     <li class="revelar"><span aria-hidden="true">📒</span>Caderneta de vacina</li>
                     <li class="revelar"><span aria-hidden="true">📄</span>Receitas e exames</li>
                 </ul>
@@ -137,6 +139,7 @@
                     <li class="revelar"><span aria-hidden="true">✂️</span>Pequenos procedimentos</li>
                     <li class="revelar"><span aria-hidden="true">🏠</span>Visitas domiciliares</li>
                     <li class="revelar"><span aria-hidden="true">👥</span>Grupos</li>
+                    <li class="revelar"><span aria-hidden="true">🩸</span>Testagem rápida</li>
                 </ul>
             </div>
         </section>
@@ -228,8 +231,94 @@
                 <!-- Vale para toda a unidade: fica fora das abas das equipes -->
                 <h3 class="subtitulo revelar">Grupos, campanhas e vacinação</h3>
                 <ul class="cartoes cartoes-pequenos cartoes-equipe">
-                    <li class="cartao revelar"><h3>👥 Grupos</h3><details class="recolhivel"><summary><span class="mostrar">Clique aqui para ver os grupos</span><span class="esconder">Clique aqui para esconder</span><span class="seta" aria-hidden="true">▼</span></summary><p class="falta">Nome do grupo, dia e horário</p></details></li>
-                    <li class="cartao revelar"><h3>📣 Campanhas</h3><details class="recolhivel"><summary><span class="mostrar">Clique aqui para ver as campanhas</span><span class="esconder">Clique aqui para esconder</span><span class="seta" aria-hidden="true">▼</span></summary><p class="falta">Campanha atual e período</p></details></li>
+                    <li class="cartao revelar grupos-cartao">
+                        <h3>👥 Grupos</h3>
+                        <details class="recolhivel">
+                            <summary>
+                                <span class="mostrar">Clique aqui para ver os grupos</span>
+                                <span class="esconder">Clique aqui para esconder</span>
+                                <span class="seta" aria-hidden="true">▼</span>
+                            </summary>
+                            <ul class="campanhas-lista grupos-lista" aria-label="Grupos da unidade">
+                                <li class="campanha grupo">
+                                    <span class="campanha-icone" aria-hidden="true">❤️</span>
+                                    <div>
+                                        <strong>Hiperdia / Educação física</strong>
+                                        <small>Toda terça e sexta, das 07h às 08h</small>
+                                    </div>
+                                </li>
+                                <li class="campanha grupo">
+                                    <span class="campanha-icone" aria-hidden="true">🤰</span>
+                                    <div>
+                                        <strong>Grupo da gestante</strong>
+                                        <small>1 vez por mês, conforme agenda dos profissionais</small>
+                                    </div>
+                                </li>
+                                <li class="campanha grupo">
+                                    <span class="campanha-icone" aria-hidden="true">👨</span>
+                                    <div>
+                                        <strong>Grupo do homem</strong>
+                                        <small>1 vez por mês, conforme agenda dos profissionais</small>
+                                    </div>
+                                </li>
+                                <li class="campanha grupo">
+                                    <span class="campanha-icone" aria-hidden="true">🧠</span>
+                                    <div>
+                                        <strong>Grupo de saúde mental</strong>
+                                        <small>Última terça-feira de cada mês, à tarde</small>
+                                    </div>
+                                </li>
+                                <li class="campanha grupo">
+                                    <span class="campanha-icone" aria-hidden="true">👷</span>
+                                    <div>
+                                        <strong>Grupo de saúde do trabalhador</strong>
+                                        <small>Conforme agenda dos profissionais</small>
+                                        <span class="grupo-tag">Só para profissionais da unidade</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li class="cartao revelar campanhas-cartao">
+                        <h3>📣 Campanhas</h3>
+                        <details class="recolhivel">
+                            <summary>
+                                <span class="mostrar">Clique aqui para ver as campanhas</span>
+                                <span class="esconder">Clique aqui para esconder</span>
+                                <span class="seta" aria-hidden="true">▼</span>
+                            </summary>
+                            <ul class="campanhas-lista" aria-label="Campanhas da unidade">
+                                <li class="campanha campanha-mulher">
+                                    <span class="campanha-icone" aria-hidden="true">♀</span>
+                                    <div>
+                                        <strong>Dia D da Mulher</strong>
+                                        <small>Março</small>
+                                    </div>
+                                </li>
+                                <li class="campanha campanha-influenza">
+                                    <span class="campanha-icone" aria-hidden="true">💉</span>
+                                    <div>
+                                        <strong>Dia D da Influenza</strong>
+                                        <small>Conforme campanha do Ministério da Saúde</small>
+                                    </div>
+                                </li>
+                                <li class="campanha campanha-rosa">
+                                    <span class="campanha-icone" aria-hidden="true">🎗</span>
+                                    <div>
+                                        <strong>Outubro Rosa</strong>
+                                        <small>Prevenção ao câncer de mama</small>
+                                    </div>
+                                </li>
+                                <li class="campanha campanha-azul">
+                                    <span class="campanha-icone" aria-hidden="true">🎗</span>
+                                    <div>
+                                        <strong>Novembro Azul</strong>
+                                        <small>Saúde do homem</small>
+                                    </div>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
                     <li class="cartao cartao-vacinas revelar">
                         <h3>💉 Vacinas</h3>
                         <details class="recolhivel">
@@ -386,28 +475,76 @@
             </div>
         </section>
 
-        <!-- 7. ENCAMINHAMENTO -->
-        <section class="tela" id="encaminhamento">
+        <!-- 7. Especialista -->
+        <section class="tela" id="especialista">
             <div class="pagina">
                 <p class="selo revelar"><span class="ponto" aria-hidden="true"></span>Encaminhamento</p>
                 <h2 class="titulo revelar">
-                    <span class="linha">Precisa de</span>
-                    <span class="linha cor">especialista?</span>
+                    <span class="linha">Marcação de</span>
+                    <span class="linha cor">Especialista</span>
+                </h2>
+                <ol class="fluxo">
+                    <li class="revelar"><span class="passo-num">1</span><div class="fluxo-corpo"><strong>Consulta na USF</strong><p>O profissional avalia e, se precisar, fornece o encaminhamento.</p></div></li>
+                    <li class="revelar"><span class="passo-num">2</span><div class="fluxo-corpo"><strong>Marcação</strong><p>Paciente precisa levar a guia de solicitação até a recepção da USF de segunda a quinta pela manhã (08:00 às 10:30) para marcação.</p></div></li>
+                    <li class="revelar"><span class="passo-num">3</span><div class="fluxo-corpo"><strong>Regulação</strong><p>O pedido vai para a central de regulação, que marca a vaga.</p></div></li>
+                    <li class="revelar"><span class="passo-num">4</span><div class="fluxo-corpo"><strong>Aviso</strong><p>A USF ou o seu agente comunitário avisa a data e o local.</p></div></li>
+                    <li class="revelar"><span class="passo-num">5</span><div class="fluxo-corpo"><strong>Especialista</strong><p>Você é atendido no serviço especializado.</p></div></li>
+                    <li class="revelar"><span class="passo-num">6</span><div class="fluxo-corpo"><strong>Volta à USF</strong><p>Traga o retorno do especialista para continuar o cuidado aqui.</p></div></li>
+                </ol>
+                <aside class="texto warning aviso-consulta" role="note" aria-label="Observação importante">
+                    <span class="aviso-icone" aria-hidden="true">⚠️</span>
+                    <p><strong>Observação:</strong> caso o paciente não tenha mais interesse na consulta, deve avisar ao seu agente comunitário ou na recepção do posto para que a vaga seja cedida para outra pessoa.</p>
+                </aside>
+            </div>   
+        </section>
+        
+        <!-- 8. Exames Laboratoriais -->
+
+        <section class="tela tela-alt" id="exames-laboratoriais">
+            <div class="pagina">
+                <h2 class="titulo revelar">
+                    <span class="linha">Marcação de</span>
+                    <span class="linha cor">Exames Laboratoriais</span>
+                </h2>
+                <ol class="fluxo">
+                    <li class="revelar"><span class="passo-num">1</span><div class="fluxo-corpo"><strong>Consulta na USF</strong><p>O profissional avalia, e solicita os exames laboratoriais.</p></div></li>
+                    <li class="revelar"><span class="passo-num">2</span><div class="fluxo-corpo"><strong>Marcação</strong><p>Paciente precisa levar a guia de solicitação até a recepção da USF em qualquer dia da semana para marcação <span class="texto-vagas">(enquanto houver vagas)</span>.</p></div></li>
+                    <li class="revelar"><span class="passo-num">3</span><div class="fluxo-corpo"><strong>Avisos</strong><p>A USF ou o seu agente comunitário avisa a data e o local.</p></div></li>
+                    <li class="revelar"><span class="passo-num">4</span><div class="fluxo-corpo"><strong>Volta à USF</strong><p>Traga o resultado dos exames na próxima consulta na USF.</p></div></li>
+                </ol>
+                
+            </div>   
+
+        </section>
+
+        <!-- 9. Fisioterapia -->
+        
+        <section class="tela" id="fisioterapia">
+            <div class="pagina">
+                <h2 class="titulo revelar">
+                    <span class="linha">Encaminhamento para</span>
+                    <span class="linha cor">Fisioterapia</span>
                 </h2>
                 <ol class="fluxo">
                     <li class="revelar"><span class="passo-num">1</span><div class="fluxo-corpo"><strong>Consulta na USF</strong><p>O profissional avalia e, se precisar, pede o encaminhamento.</p></div></li>
-                    <li class="revelar"><span class="passo-num">2</span><div class="fluxo-corpo"><strong>Regulação</strong><p>O pedido vai para a central de regulação, que marca a vaga.</p></div></li>
+                    <li class="revelar"><span class="passo-num">2</span><div class="fluxo-corpo"><strong>Marcação</strong><p>Paciente precisa levar a guia de solicitação até a recepção da USF em qualquer dia da semana para marcação <span class="texto-vagas">(em fila de espera da regulação)</span>.</p></div></li>
                     <li class="revelar"><span class="passo-num">3</span><div class="fluxo-corpo"><strong>Aviso</strong><p>A USF ou o seu agente comunitário avisa a data e o local.</p></div></li>
-                    <li class="revelar"><span class="passo-num">4</span><div class="fluxo-corpo"><strong>Especialista</strong><p>Você é atendido no serviço especializado.</p></div></li>
-                    <li class="revelar"><span class="passo-num">5</span><div class="fluxo-corpo"><strong>Volta à USF</strong><p>Traga o retorno do especialista para continuar o cuidado aqui.</p></div></li>
+                    <li class="revelar"><span class="passo-num">4</span><div class="fluxo-corpo"><strong>Fisioterapia</strong><p>Você é atendido no serviço de fisioterapia.</p></div></li>
                 </ol>
-            </div>
+                <aside class="texto warning aviso-consulta" role="note" aria-label="Observação importante">
+                    <span class="aviso-icone" aria-hidden="true">⚠️</span>
+                    <p><strong>Observação:</strong> caso o paciente não tenha mais interesse na consulta, deve avisar ao seu agente comunitário ou na recepção do posto para que a vaga seja cedida para outra pessoa.</p>
+                </aside>
+            </div>   
+
+
         </section>
 
+
         
         
 
-        <!-- 8. EMERGÊNCIA -->
+        <!-- 10. EMERGÊNCIA -->
         <section class="tela tela-emergencia" id="emergencia">
             <div class="pagina">
                 <p class="selo revelar"><span class="ponto" aria-hidden="true"></span>Emergência</p>
@@ -422,7 +559,7 @@
             </div>
         </section>
 
-        <!-- 9. LINKS ÚTEIS (discreto) -->
+        <!-- 11. LINKS ÚTEIS (discreto) -->
         <section class="equipe" id="links">
             <div class="pagina">
                 <p class="selo"><span class="ponto" aria-hidden="true"></span>Links úteis</p>

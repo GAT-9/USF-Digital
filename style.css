@@ -441,6 +441,39 @@ main > section {
     color: var(--aviso);
 }
 
+.texto-vagas {
+    color: var(--aviso);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.aviso-consulta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    max-width: 44rem;
+    padding: 1rem 1.2rem;
+    border: 2px solid #f1aaa5;
+    border-left-width: 6px;
+    border-radius: 16px;
+    background: #fff6f5;
+    color: var(--texto);
+}
+
+.aviso-consulta p {
+    margin: 0;
+}
+
+.aviso-consulta strong {
+    color: var(--aviso);
+}
+
+.aviso-icone {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+    line-height: 1.35;
+}
+
 .grande {
     margin-top: 2rem;
     font-size: min(1.6rem, 8vw);
@@ -706,7 +739,6 @@ main > section {
 .horario .numero-gigante {
     margin-top: 0.4rem;
     font-size: min(2.6rem, 12vw);
-    font-style: italic;
 }
 
 .horario .texto {
@@ -1136,7 +1168,8 @@ main > section {
 
 .cartoes-equipe {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
+    /* ao abrir um cartão, o vizinho não estica junto */
+    align-items: start;
 }
 
 .cartoes-equipe > .cartao {
@@ -1195,6 +1228,83 @@ main > section {
 
 .recolhivel[open] > :not(summary) {
     margin-top: 1rem;
+}
+
+.campanhas-lista {
+    display: grid;
+    grid-template-columns: 1fr; /* um por linha: cabe dentro do cartão sem espremer o texto */
+    gap: 0.75rem;
+}
+
+.campanha {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 82px;
+    padding: 0.75rem;
+    border: 1px solid rgba(22, 119, 201, 0.16);
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.campanha-icone {
+    display: grid;
+    flex: 0 0 46px;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #e8f2fb;
+    color: var(--cor);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.campanha div {
+    min-width: 0;
+}
+
+.campanha strong,
+.campanha small {
+    display: block;
+}
+
+.campanha strong {
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+.campanha small {
+    margin-top: 0.2rem;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.campanha-mulher .campanha-icone,
+.campanha-rosa .campanha-icone {
+    background: #fde7f1;
+    color: #b4236a;
+}
+
+.campanha-influenza .campanha-icone,
+.campanha-azul .campanha-icone {
+    background: #e6f2fb;
+    color: #176aa8;
+}
+
+/* Grupos: mesmo visual das campanhas */
+.grupo-tag {
+    display: inline-block;
+    margin-top: 0.35rem;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background-color: #fff3d6;
+    color: #8a5a00;
+    font-size: 0.72rem;
+    font-weight: 700;
 }
 
 .vacinas-lista {
@@ -1553,6 +1663,10 @@ button.pilula {
     }
 
     .cartoes-equipe {
+        grid-template-columns: 1fr;
+    }
+
+    .campanhas-lista {
         grid-template-columns: 1fr;
     }
 
