@@ -895,10 +895,6 @@ main > section {
     width: 12%;
 }
 
-.agenda-separador-col {
-    width: 2.5%;
-}
-
 .agenda th,
 .agenda td {
     padding: 0.8em 0.9em;
@@ -915,65 +911,74 @@ main > section {
     letter-spacing: 0.04em;
 }
 
-.agenda thead tr:first-child th[colspan] {
+.agenda-clinica thead tr:first-child th[colspan] {
     text-align: center;
     border: 1px solid rgba(16, 32, 46, 0.18);
     border-bottom: 0;
 }
 
-.agenda thead .grupo-manha,
-.agenda thead .grupo-tarde {
+.agenda-clinica thead .grupo-profissional {
     border-radius: 14px 14px 0 0;
 }
 
-.agenda thead .agenda-dia-vazio {
-    border: 0;
-}
-
-.agenda thead tr:nth-child(2) th {
+.agenda-clinica thead tr:nth-child(2) th {
     padding-top: 0.25em;
-    border-bottom: 0;
+    border-bottom: 1px solid rgba(16, 32, 46, 0.18);
     text-align: center;
 }
 
-.agenda thead tr:nth-child(2) th:first-child {
-    text-align: left;
-}
-
-.agenda thead .coluna-manha-inicio,
-.agenda thead .coluna-tarde-inicio {
-    border-left: 1px solid rgba(16, 32, 46, 0.18);
-}
-
-.agenda thead .coluna-manha-fim,
-.agenda thead .coluna-tarde-fim {
-    border-right: 1px solid rgba(16, 32, 46, 0.18);
-}
-
-.agenda .agenda-separador {
-    width: 2.5%;
-    padding: 0;
-    border: 0;
-}
-
 @media (min-width: 761px) {
-    .agenda tbody td:nth-child(3),
-    .agenda tbody td:nth-child(6) {
+    .agenda-clinica thead tr:nth-child(2) th:nth-child(odd) {
         border-left: 1px solid rgba(16, 32, 46, 0.18);
     }
 
-    .agenda tbody td:nth-child(4),
-    .agenda tbody td:nth-child(7) {
+    .agenda-clinica thead tr:nth-child(2) th:nth-child(even) {
+        border-right: 1px solid rgba(16, 32, 46, 0.18);
+    }
+}
+
+.agenda-bucal thead th {
+    text-align: center;
+}
+
+.agenda-bucal thead th:first-child {
+    text-align: left;
+}
+
+@media (min-width: 761px) {
+    .agenda-clinica tbody td:nth-child(2),
+    .agenda-clinica tbody td:nth-child(4) {
+        border-left: 1px solid rgba(16, 32, 46, 0.18);
+    }
+
+    .agenda-clinica tbody td:nth-child(3),
+    .agenda-clinica tbody td:nth-child(5) {
         border-right: 1px solid rgba(16, 32, 46, 0.18);
     }
 
-    .agenda tbody tr:last-child td:nth-child(3),
-    .agenda tbody tr:last-child td:nth-child(6) {
+    .agenda-clinica tbody tr:last-child td:nth-child(2),
+    .agenda-clinica tbody tr:last-child td:nth-child(4) {
         border-radius: 0 0 0 14px;
     }
 
-    .agenda tbody tr:last-child td:nth-child(4),
-    .agenda tbody tr:last-child td:nth-child(7) {
+    .agenda-clinica tbody tr:last-child td:nth-child(3),
+    .agenda-clinica tbody tr:last-child td:nth-child(5) {
+        border-radius: 0 0 14px 0;
+    }
+
+    .agenda-bucal tbody td:nth-child(2) {
+        border-left: 1px solid rgba(16, 32, 46, 0.18);
+    }
+
+    .agenda-bucal tbody td:nth-child(3) {
+        border-right: 1px solid rgba(16, 32, 46, 0.18);
+    }
+
+    .agenda-bucal tbody tr:last-child td:nth-child(2) {
+        border-radius: 0 0 0 14px;
+    }
+
+    .agenda-bucal tbody tr:last-child td:nth-child(3) {
         border-radius: 0 0 14px 0;
     }
 }
@@ -983,14 +988,7 @@ main > section {
     padding: 0.16em 0.7em;
     border-radius: 30px;
     color: var(--texto);
-}
-
-.periodo-manha {
-    background-color: #ffe08a;
-}
-
-.periodo-tarde {
-    background-color: #f4a261;
+    background-color: var(--fundo-alt);
 }
 
 .agenda tbody th {
@@ -1033,12 +1031,12 @@ main > section {
         display: block;
     }
 
-    /* Cartão do dia: Manhã à esquerda, Tarde à direita */
+    /* Cada dia contém um cartão por profissional, com os dois períodos lado a lado. */
     .agenda tr {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 12px;
-        row-gap: 0.5rem;
+        column-gap: 0;
+        row-gap: 0;
         margin-bottom: 1rem;
         padding: 0.9rem 10px 1rem;
         border-radius: 18px;
@@ -1056,76 +1054,104 @@ main > section {
         overflow-wrap: break-word;
     }
 
-    /* Ordem na tabela: dia, [manhã] médico, enfermeira, [tarde] médico, enfermeira */
-    .agenda tbody th                  { grid-column: 1 / -1; grid-row: 1; font-size: 1.3rem; }
-    .agenda tbody > tr > :nth-child(2) { grid-column: 1; grid-row: 2; }
-    .agenda tbody > tr > :nth-child(3) { grid-column: 1; grid-row: 3; }
-    .agenda tbody > tr > :nth-child(4) { grid-column: 1; grid-row: 4; }
-    .agenda tbody > tr > :nth-child(5) { grid-column: 2; grid-row: 2; }
-    .agenda tbody > tr > :nth-child(6) { grid-column: 2; grid-row: 3; }
-    .agenda tbody > tr > :nth-child(7) { grid-column: 2; grid-row: 4; }
-
-    /* Os separadores viram os títulos "Manhã" e "Tarde" de cada coluna */
-    .agenda .agenda-separador {
-        width: auto;
+    .agenda tbody th {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding-bottom: 0.55rem;
+        font-size: 1.3rem;
     }
 
-    .agenda .agenda-separador::before {
+    .agenda-clinica tbody tr::before,
+    .agenda-clinica tbody tr::after {
         display: block;
-        padding: 0.3em 0.7em;
-        border-radius: 10px;
-        color: var(--texto);
-        font-size: 0.8rem;
-        font-weight: 800;
-        text-align: center;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid rgba(16, 32, 46, 0.18);
+        border-bottom: 0;
+        border-radius: 12px 12px 0 0;
+        background-color: var(--fundo);
+        color: var(--cor);
+        font-size: 0.95rem;
+        font-weight: 900;
     }
 
-    .agenda tbody td.agenda-separador:nth-child(2)::before {
-        content: "Manhã";
-        background-color: #ffe08a;
+    .agenda-clinica tbody tr::before {
+        content: "Médica";
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
-    .agenda tbody td.agenda-separador:nth-child(5)::before {
-        content: "Tarde";
-        background-color: #f4a261;
+    .agenda-clinica-medico tbody tr::before {
+        content: "Médico";
     }
 
-    .agenda-separador-col {
-        display: none;
+    .agenda-clinica tbody tr::after {
+        content: "Enfermeira";
+        grid-column: 1 / -1;
+        grid-row: 4;
+        margin-top: 0.55rem;
     }
 
-    /* Linha vertical fina entre Manhã e Tarde */
-    .agenda tbody tr::after {
-        content: "";
-        grid-column: 1;
-        grid-row: 2 / 5;
-        justify-self: end;
-        width: 1px;
-        margin-right: -6.5px; /* metade do espaço entre as colunas */
-        background-color: rgba(16, 32, 46, 0.18);
+    .agenda-clinica tbody > tr > :nth-child(2) { grid-column: 1; grid-row: 3; }
+    .agenda-clinica tbody > tr > :nth-child(3) { grid-column: 2; grid-row: 3; }
+    .agenda-clinica tbody > tr > :nth-child(4) { grid-column: 1; grid-row: 5; }
+    .agenda-clinica tbody > tr > :nth-child(5) { grid-column: 2; grid-row: 5; }
+    .agenda-bucal tbody > tr > :nth-child(2) { grid-column: 1; grid-row: 2; }
+    .agenda-bucal tbody > tr > :nth-child(3) { grid-column: 2; grid-row: 2; }
+    .agenda-bucal tbody tr::after { display: none; }
+
+    .agenda-clinica tbody td[data-periodo][data-papel] {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        padding: 0.55rem 0.6rem;
+        border: 1px solid rgba(16, 32, 46, 0.18);
+        border-top: 0;
+        background-color: var(--fundo);
     }
 
-    /* Cada profissional: papel em cima, atividade embaixo */
+    .agenda-clinica tbody td:nth-child(3),
+    .agenda-clinica tbody td:nth-child(5) {
+        border-left: 0;
+    }
+
+    .agenda-clinica tbody td:nth-child(2),
+    .agenda-clinica tbody td:nth-child(4) {
+        border-radius: 0 0 0 12px;
+    }
+
+    .agenda-clinica tbody td:nth-child(3),
+    .agenda-clinica tbody td:nth-child(5) {
+        border-radius: 0 0 12px 0;
+    }
+
     .agenda tbody td[data-papel] {
         padding: 0.1rem 0;
-        font-size: calc(0.95rem + 2px);
+        font-size: 1.05rem;
         letter-spacing: -0.01em;
-        /* quebra só entre palavras: nada de "Planeja-mento" */
         hyphens: manual;
-        overflow-wrap: break-word; /* só age se uma palavra sozinha não couber (letra no máximo) */
+        overflow-wrap: break-word;
         font-weight: 800;
         color: var(--texto);
         text-align: left;
     }
 
     .agenda tbody td[data-papel]::before {
+        content: attr(data-periodo);
+        display: inline-block;
+        max-width: 100%;
+        margin-bottom: 0;
+        padding: 0.08em 0.35em;
+        border-radius: 0.35em;
+        background-color: rgba(22, 119, 201, 0.12);
+        color: var(--cor);
+        font-size: 0.85rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .agenda-bucal tbody td[data-papel]::before {
         content: attr(data-papel);
-        display: block;
-        color: var(--texto-suave);
-        font-size: calc(0.8rem + 2px);
-        font-weight: 700;
     }
 }
 
